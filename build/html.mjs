@@ -140,6 +140,9 @@ export function renderPage(resume) {
   // it from the clock. If a year is ever wanted, source it from resume.json so
   // the output stays a pure function of the inputs.
   const { city, timezone } = location;
+  // Search results show this text under the page title. Leading with the name
+  // ties the snippet to a search for it; the visible intro is unchanged.
+  const metaDescription = `${name}, ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
   const tzJs = jsonSafe(JSON.stringify(timezone));
 
   return `<!doctype html>
@@ -148,13 +151,14 @@ export function renderPage(resume) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(name)} · Software Engineer</title>
-<meta name="description" content="${esc(summary)}">
+<meta name="description" content="${esc(metaDescription)}">
+<link rel="canonical" href="https://tylervick.com/">
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:title" content="${esc(name)} · Software Engineer">
 <meta property="og:description" content="${esc(summary)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tylervick.com">
+<meta property="og:url" content="https://tylervick.com/">
 <meta property="og:image" content="https://tylervick.com/img/tile.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -191,7 +195,7 @@ ${cards.map(renderCard).join('\n\n')}
   <h2>Elsewhere</h2>
   <p class="elsewhere">
     <a href="${mail}">Email</a>
-${profiles.map(p => `    <a href="${esc(p.url)}">${esc(p.network)}</a>`).join('\n')}
+${profiles.map(p => `    <a href="${esc(p.url)}" rel="me">${esc(p.network)}</a>`).join('\n')}
   </p>
   <p class="fine">${esc(city)} <span class="clock" id="clock"></span></p>
 </footer>
