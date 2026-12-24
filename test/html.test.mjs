@@ -204,3 +204,22 @@ test('contains no framework or content JavaScript beyond the clock', () => {
   const scripts = html.match(/<script(?![^>]*ld\+json)[^>]*>/g) ?? [];
   assert.equal(scripts.length, 1, 'expected exactly one script tag (the clock)');
 });
+
+test('head tells search engines which URL and name the page is for', () => {
+  assert.match(html, /<link rel="canonical" href="https:\/\/tylervick\.com\/">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/tylervick\.com\/">/);
+  assert.match(html, new RegExp(`<meta name="description" content="${resume.basics.name}, `));
+});
+
+test('profile links say they are the same person', () => {
+  for (const p of resume.basics.profiles) {
+    assert.ok(html.includes(`href="${p.url}" rel="me"`), `missing rel="me" on ${p.network}`);
+  }
+});
+
+test('robots.txt points at the sitemap, and the sitemap lists the page', () => {
+  const robots = readFileSync(new URL('../robots.txt', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  assert.match(robots, /^Sitemap: https:\/\/tylervick\.com\/sitemap\.xml$/m);
+  assert.match(sitemap, /<loc>https:\/\/tylervick\.com\/<\/loc>/);
+});
