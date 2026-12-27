@@ -13,3 +13,5 @@ User-agent: *
 Disallow: /resume.json
 Disallow: /build/
 Disallow: /test/
+
+Sitemap: https://tylervick.com/sitemap.xml
